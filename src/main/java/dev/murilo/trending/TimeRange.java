@@ -8,12 +8,12 @@ public enum TimeRange {
     MONTH,
     YEAR;
 
-    public LocalDate cutoffDate(LocalDate hoje){
+    public LocalDate cutoffDate(LocalDate today){
         return switch (this) {
-            case DAY -> hoje.minusDays(1);
-            case WEEK -> hoje.minusWeeks(1);
-            case MONTH -> hoje.minusMonths(1);
-            case YEAR -> hoje.minusYears(1);
+            case DAY -> today.minusDays(1);
+            case WEEK -> today.minusWeeks(1);
+            case MONTH -> today.minusMonths(1);
+            case YEAR -> today.minusYears(1);
         };
     }
 }
