@@ -3,6 +3,8 @@ package dev.murilo.trending;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.Locale;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Repository(@JsonProperty("full_name") String fullName,
                          String description,
@@ -14,10 +16,10 @@ public record Repository(@JsonProperty("full_name") String fullName,
         String lang = (language != null && !language.isBlank()) ? language : "N/A";
         String desc = formatDescription();
 
-
         String yellowStar = "\u001B[33m★\u001B[0m";
 
         return String.format(
+                Locale.ROOT,
                 "%s %,d | %s (%s)%n   %s%n   %s",
                 yellowStar, stars, fullName, lang, desc, htmlUrl
         );

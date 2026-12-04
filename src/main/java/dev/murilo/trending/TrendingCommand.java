@@ -2,6 +2,7 @@ package dev.murilo.trending;
 
 import picocli.CommandLine;
 
+import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -18,27 +19,39 @@ public class TrendingCommand implements Callable<Integer> {
     @CommandLine.Spec
     private CommandLine.Model.CommandSpec spec;
 
+    private final GithubClient githubClient;
+
+    public TrendingCommand() {
+        this(new GithubClient());
+    }
+
+    public TrendingCommand(GithubClient githubClient) {
+        this.githubClient = githubClient;
+    }
 
     @Override
-    public Integer call() throws Exception {
+    public Integer call() {
+        PrintWriter out = spec.commandLine().getOut();
+        PrintWriter err = spec.commandLine().getErr();
+
         try {
             if (limit < 1 || limit > 100) {
                 throw new CommandLine.ParameterException(spec.commandLine(), "O limite deve estar entre 1 e 100");
             }
 
             LocalDate cutoff = duration.cutoffDate(LocalDate.now());
-
-            GithubClient githubClient = new GithubClient();
             List<Repository> repos = githubClient.searchTrending(cutoff, limit);
 
             for (Repository repo : repos) {
-                System.out.println(repo.format());
-                System.out.println();
+                out.println(repo.format());
+                out.println();
             }
+            out.flush();
 
             return 0;
         } catch (TrendingException e) {
-            System.err.println("Erro: " + e.getMessage());
+            err.println("Erro: " + e.getMessage());
+            err.flush();
             return e.getExitCode();
         }
     }
