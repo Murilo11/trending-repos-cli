@@ -26,10 +26,10 @@ public class TrendingCommand implements Callable<Integer> {
                 throw new CommandLine.ParameterException(spec.commandLine(), "O limite deve estar entre 1 e 100");
             }
 
-            LocalDate cutOFF = duration.cutoffDate(LocalDate.now());
+            LocalDate cutoff = duration.cutoffDate(LocalDate.now());
 
             GithubClient githubClient = new GithubClient();
-            List<Repository> repos = githubClient.searchTrending(cutOFF, limit);
+            List<Repository> repos = githubClient.searchTrending(cutoff, limit);
 
             for (Repository repo : repos) {
                 System.out.println(repo.format());
