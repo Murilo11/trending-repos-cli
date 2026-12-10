@@ -79,4 +79,19 @@ class RepositoryTest {
 
         assertTrue(formatted.contains("1,234"));
     }
+
+    @Test
+    void formatWithAnsiColorEnabledIncludesEscapeCodes() {
+        String formatted = repository("descrição", "Java", 10).format(true);
+
+        assertTrue(formatted.contains("\u001B[33m★\u001B[0m"));
+    }
+
+    @Test
+    void formatWithAnsiColorDisabledOmitsEscapeCodes() {
+        String formatted = repository("descrição", "Java", 10).format(false);
+
+        assertFalse(formatted.contains("\u001B["));
+        assertTrue(formatted.startsWith("★ 10"));
+    }
 }

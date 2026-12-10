@@ -67,6 +67,18 @@ class TrendingCommandTest {
         assertTrue(err.toString().isBlank());
     }
 
+    @Test
+    void multipleRepositoriesHaveBlankLineOnlyBetweenItems() {
+        Repository first = new Repository("owner/first", "um", 10, "Java", "https://github.com/owner/first");
+        Repository second = new Repository("owner/second", "dois", 5, "Java", "https://github.com/owner/second");
+
+        int exitCode = execute(commandReturning(List.of(first, second)));
+        String sep = System.lineSeparator();
+
+        assertEquals(0, exitCode);
+        assertEquals(first.format() + sep + sep + second.format() + sep, out.toString());
+    }
+
     private int execute(TrendingCommand command, String... args) {
         CommandLine commandLine = new CommandLine(command);
         commandLine.setOut(new PrintWriter(out, true));
