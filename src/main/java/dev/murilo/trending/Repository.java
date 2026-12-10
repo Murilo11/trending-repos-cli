@@ -13,15 +13,19 @@ public record Repository(@JsonProperty("full_name") String fullName,
                          @JsonProperty("html_url") String htmlUrl
 ) {
     public String format() {
+        return format(System.console() != null);
+    }
+
+    public String format(boolean ansiColor) {
         String lang = (language != null && !language.isBlank()) ? language : "N/A";
         String desc = formatDescription();
 
-        String yellowStar = "\u001B[33m★\u001B[0m";
+        String star = ansiColor ? "\u001B[33m★\u001B[0m" : "★";
 
         return String.format(
                 Locale.ROOT,
                 "%s %,d | %s (%s)%n   %s%n   %s",
-                yellowStar, stars, fullName, lang, desc, htmlUrl
+                star, stars, fullName, lang, desc, htmlUrl
         );
     }
 

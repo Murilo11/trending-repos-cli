@@ -42,9 +42,11 @@ public class TrendingCommand implements Callable<Integer> {
             LocalDate cutoff = duration.cutoffDate(LocalDate.now());
             List<Repository> repos = githubClient.searchTrending(cutoff, limit);
 
-            for (Repository repo : repos) {
-                out.println(repo.format());
-                out.println();
+            for (int i = 0; i < repos.size(); i++) {
+                if (i > 0) {
+                    out.println();
+                }
+                out.println(repos.get(i).format());
             }
             out.flush();
 
