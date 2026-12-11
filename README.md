@@ -34,6 +34,29 @@ Opções:
 | `-d`, `--duration` | Período considerado a partir da data atual | `DAY`, `WEEK`, `MONTH`, `YEAR` (case-insensitive) | `WEEK` |
 | `-l`, `--limit` | Quantidade de repositórios exibidos | `1` a `100` | `10` |
 
+## Modo interativo
+
+Ao executar o jar sem argumentos, o programa abre um prompt:
+
+```text
+$ java -jar target/trending-repos.jar
+trending>
+```
+
+Digite as mesmas opções da linha de comando:
+
+```text
+trending> -d MONTH -l 5
+trending> help
+trending> exit
+```
+
+- `help` mostra a ajuda das opções.
+- `exit`, `quit` ou `Ctrl+D` encerram o modo interativo com código `0`.
+- Cada comando é independente: opções não são reaproveitadas do comando anterior.
+- Erros de argumento ou de rede são exibidos e o prompt continua disponível.
+- Os argumentos são separados por espaço; aspas ainda não são suportadas.
+
 ## Exemplos
 
 Últimos 10 repositórios da semana:
