@@ -1,5 +1,7 @@
 # trending-repos-cli
 
+[![CI](https://github.com/Murilo11/trending-repos-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Murilo11/trending-repos-cli/actions/workflows/ci.yml)
+
 CLI que consulta a API de busca do GitHub e lista os repositórios criados em um período, ordenados por número de estrelas (do maior para o menor).
 
 Cada resultado exibe estrelas, nome completo, linguagem, descrição (truncada em 100 caracteres) e URL. Campos ausentes são tratados como `N/A` ou `Sem descrição`.
